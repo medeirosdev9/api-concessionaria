@@ -1,0 +1,533 @@
+{
+    "root_group": {
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "cadastrar: status 201": {
+                "fails": 0,
+                "name": "cadastrar: status 201",
+                "path": "::cadastrar: status 201",
+                "id": "a7af5f883cb4a6e7e16c0c2a7647c12c",
+                "passes": 30
+            },
+            "cadastrar: ID válido": {
+                "name": "cadastrar: ID válido",
+                "path": "::cadastrar: ID válido",
+                "id": "1cf49a5a9990d48f34d787eec4284d20",
+                "passes": 30,
+                "fails": 0
+            },
+            "cadastrar: cabeçalho Location": {
+                "name": "cadastrar: cabeçalho Location",
+                "path": "::cadastrar: cabeçalho Location",
+                "id": "a09248504aa9bf53119492363a1e9cb7",
+                "passes": 30,
+                "fails": 0
+            },
+            "cadastrar: placa gravada": {
+                "passes": 30,
+                "fails": 0,
+                "name": "cadastrar: placa gravada",
+                "path": "::cadastrar: placa gravada",
+                "id": "5afd8d2c7a356f2cb987f96899d31f48"
+            },
+            "listar: status 200": {
+                "name": "listar: status 200",
+                "path": "::listar: status 200",
+                "id": "f3df01b68a43d8d8c85a0eafd24c93e3",
+                "passes": 30,
+                "fails": 0
+            },
+            "listar: lista válida": {
+                "name": "listar: lista válida",
+                "path": "::listar: lista válida",
+                "id": "0fd5e8f31734664f628e583c0591fad4",
+                "passes": 30,
+                "fails": 0
+            },
+            "buscar: status 200": {
+                "name": "buscar: status 200",
+                "path": "::buscar: status 200",
+                "id": "487956c433ca9121b7626557c200e52d",
+                "passes": 30,
+                "fails": 0
+            },
+            "buscar: veículo esperado": {
+                "name": "buscar: veículo esperado",
+                "path": "::buscar: veículo esperado",
+                "id": "e9c331b77cb75d3cdf374f3b073b6b01",
+                "passes": 30,
+                "fails": 0
+            },
+            "buscar_inicial: status 200": {
+                "name": "buscar_inicial: status 200",
+                "path": "::buscar_inicial: status 200",
+                "id": "60fbb0d0e60c30083b66edb4ec8b4f32",
+                "passes": 30,
+                "fails": 0
+            },
+            "buscar_inicial: veículo esperado": {
+                "name": "buscar_inicial: veículo esperado",
+                "path": "::buscar_inicial: veículo esperado",
+                "id": "1833f1ea48e8bbb64901d7a9f57dfb0b",
+                "passes": 30,
+                "fails": 0
+            },
+            "atualizar: status 200": {
+                "name": "atualizar: status 200",
+                "path": "::atualizar: status 200",
+                "id": "006c0a6eac287e2555689643dd157b93",
+                "passes": 30,
+                "fails": 0
+            },
+            "atualizar: dados atualizados": {
+                "name": "atualizar: dados atualizados",
+                "path": "::atualizar: dados atualizados",
+                "id": "7da5f5b2f5cb2fdc740d6e8d4490711f",
+                "passes": 30,
+                "fails": 0
+            },
+            "excluir: status 204": {
+                "name": "excluir: status 204",
+                "path": "::excluir: status 204",
+                "id": "96542cce68ff63ca6e88ac1f6e2e55ea",
+                "passes": 30,
+                "fails": 0
+            },
+            "excluir: sem corpo": {
+                "name": "excluir: sem corpo",
+                "path": "::excluir: sem corpo",
+                "id": "b1b3101045f970d0c6c7d01377dfc6e8",
+                "passes": 30,
+                "fails": 0
+            }
+        },
+        "name": "",
+        "path": ""
+    },
+    "metrics": {
+        "http_req_failed{fase:carga}": {
+            "passes": 0,
+            "fails": 180,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_reqs": {
+            "count": 323,
+            "rate": 9.984476735258857
+        },
+        "http_req_tls_handshaking": {
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "count": 323,
+            "avg": 0
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(95)": 11.174099999999981,
+            "p(99)": 21.94602799999982,
+            "count": 323,
+            "avg": 6.67459659442725,
+            "min": 1.0122,
+            "med": 4.425,
+            "max": 495.2974,
+            "p(90)": 8.216240000000003
+        },
+        "duracao_atualizar": {
+            "avg": 8.21265333333333,
+            "min": 3.2214,
+            "med": 4.78525,
+            "max": 88.3685,
+            "p(90)": 7.6318,
+            "p(95)": 11.51455499999998,
+            "p(99)": 66.95835100000006,
+            "count": 30
+        },
+        "http_req_duration": {
+            "max": 495.2974,
+            "p(90)": 8.216240000000003,
+            "p(95)": 11.174099999999981,
+            "p(99)": 21.94602799999982,
+            "count": 323,
+            "avg": 6.67459659442725,
+            "min": 1.0122,
+            "med": 4.425
+        },
+        "http_req_blocked": {
+            "p(95)": 0,
+            "p(99)": 0.5110119999999998,
+            "count": 323,
+            "avg": 0.019974922600619196,
+            "min": 0,
+            "med": 0,
+            "max": 2.8891,
+            "p(90)": 0
+        },
+        "duracao_listar": {
+            "min": 3.5368,
+            "med": 4.74515,
+            "max": 7.2425,
+            "p(90)": 6.4095,
+            "p(95)": 6.58312,
+            "p(99)": 7.059162000000001,
+            "count": 30,
+            "avg": 4.940136666666665
+        },
+        "duracao_excluir": {
+            "count": 30,
+            "avg": 3.8589566666666673,
+            "min": 2.0198,
+            "med": 2.901,
+            "max": 23.392,
+            "p(90)": 5.23408,
+            "p(95)": 5.578289999999998,
+            "p(99)": 18.293858000000014
+        },
+        "http_req_waiting": {
+            "med": 3.5484,
+            "max": 493.9612,
+            "p(90)": 7.5473,
+            "p(95)": 10.374309999999989,
+            "p(99)": 20.376043999999876,
+            "count": 323,
+            "avg": 5.979917027863779,
+            "min": 0.5035
+        },
+        "http_req_connecting": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0.39530399999998617,
+            "count": 323,
+            "avg": 0.00943095975232198,
+            "min": 0,
+            "med": 0,
+            "max": 1.5068
+        },
+        "vus_max": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "data_sent": {
+            "count": 55806,
+            "rate": 1725.0579216342285
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 323,
+            "value": 0
+        },
+        "duracao_buscar": {
+            "p(99)": 11.249875000000008,
+            "count": 30,
+            "avg": 3.214676666666666,
+            "min": 1.5599,
+            "med": 2.70195,
+            "max": 14.0375,
+            "p(90)": 3.8719900000000003,
+            "p(95)": 4.262774999999999
+        },
+        "duracao_buscar_inicial": {
+            "med": 2.50165,
+            "max": 5.4289,
+            "p(90)": 3.5638700000000005,
+            "p(95)": 4.033314999999999,
+            "p(99)": 5.082031000000001,
+            "count": 30,
+            "avg": 2.6108533333333335,
+            "min": 1.51
+        },
+        "http_req_receiving": {
+            "avg": 0.6523006191950463,
+            "min": 0,
+            "med": 0.5035,
+            "max": 10.6406,
+            "p(90)": 1.4471400000000003,
+            "p(95)": 2.052099999999999,
+            "p(99)": 3.7700479999999987,
+            "count": 323
+        },
+        "vus": {
+            "value": 1,
+            "min": 0,
+            "max": 1
+        },
+        "data_received": {
+            "count": 454174,
+            "rate": 14039.287110710391
+        },
+        "iteration_duration": {
+            "p(90)": 1038.4596600000002,
+            "p(95)": 1049.41682,
+            "p(99)": 1115.8698180000001,
+            "count": 30,
+            "avg": 1031.2414966666668,
+            "min": 1019.3849,
+            "med": 1024.1697,
+            "max": 1141.2958
+        },
+        "fluxos_completos": {
+            "count": 30,
+            "rate": 0.9273507803645998
+        },
+        "checks{fase:carga}": {
+            "passes": 420,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        },
+        "http_req_duration{fase:carga}": {
+            "p(95)": 7.245014999999999,
+            "p(99)": 16.39923600000007,
+            "count": 180,
+            "avg": 4.797513888888887,
+            "min": 1.51,
+            "med": 4.0766,
+            "max": 88.3685,
+            "p(90)": 6.618299999999999,
+            "thresholds": {
+                "p(95)<500": false
+            }
+        },
+        "duracao_cadastrar": {
+            "avg": 5.947806666666666,
+            "min": 4.0884,
+            "med": 5.842700000000001,
+            "max": 8.8615,
+            "p(90)": 7.141100000000001,
+            "p(95)": 7.254505,
+            "p(99)": 8.406577,
+            "count": 30
+        },
+        "http_req_sending": {
+            "med": 0,
+            "max": 1.1005,
+            "p(90)": 0,
+            "p(95)": 0.50802,
+            "p(99)": 0.959259999999994,
+            "count": 323,
+            "avg": 0.04237894736842105,
+            "min": 0
+        },
+        "iterations": {
+            "count": 30,
+            "rate": 0.9273507803645998
+        },
+        "checks": {
+            "passes": 420,
+            "fails": 0,
+            "value": 1
+        }
+    },
+    "setup_data": {
+        "iniciais": [
+            {
+                "id": 1,
+                "placa": "SAA0000"
+            },
+            {
+                "id": 2,
+                "placa": "SAA0001"
+            },
+            {
+                "placa": "SAA0002",
+                "id": 3
+            },
+            {
+                "id": 4,
+                "placa": "SAA0003"
+            },
+            {
+                "placa": "SAA0004",
+                "id": 5
+            },
+            {
+                "id": 6,
+                "placa": "SAA0005"
+            },
+            {
+                "id": 7,
+                "placa": "SAA0006"
+            },
+            {
+                "id": 8,
+                "placa": "SAA0007"
+            },
+            {
+                "id": 9,
+                "placa": "SAA0008"
+            },
+            {
+                "id": 10,
+                "placa": "SAA0009"
+            },
+            {
+                "id": 11,
+                "placa": "SAA0010"
+            },
+            {
+                "id": 12,
+                "placa": "SAA0011"
+            },
+            {
+                "id": 13,
+                "placa": "SAA0012"
+            },
+            {
+                "placa": "SAA0013",
+                "id": 14
+            },
+            {
+                "placa": "SAA0014",
+                "id": 15
+            },
+            {
+                "id": 16,
+                "placa": "SAA0015"
+            },
+            {
+                "id": 17,
+                "placa": "SAA0016"
+            },
+            {
+                "id": 18,
+                "placa": "SAA0017"
+            },
+            {
+                "id": 19,
+                "placa": "SAA0018"
+            },
+            {
+                "id": 20,
+                "placa": "SAA0019"
+            },
+            {
+                "placa": "SAA0020",
+                "id": 21
+            },
+            {
+                "id": 22,
+                "placa": "SAA0021"
+            },
+            {
+                "id": 23,
+                "placa": "SAA0022"
+            },
+            {
+                "placa": "SAA0023",
+                "id": 24
+            },
+            {
+                "placa": "SAA0024",
+                "id": 25
+            },
+            {
+                "id": 26,
+                "placa": "SAA0025"
+            },
+            {
+                "id": 27,
+                "placa": "SAA0026"
+            },
+            {
+                "id": 28,
+                "placa": "SAA0027"
+            },
+            {
+                "id": 29,
+                "placa": "SAA0028"
+            },
+            {
+                "id": 30,
+                "placa": "SAA0029"
+            },
+            {
+                "id": 31,
+                "placa": "SAA0030"
+            },
+            {
+                "id": 32,
+                "placa": "SAA0031"
+            },
+            {
+                "id": 33,
+                "placa": "SAA0032"
+            },
+            {
+                "id": 34,
+                "placa": "SAA0033"
+            },
+            {
+                "id": 35,
+                "placa": "SAA0034"
+            },
+            {
+                "id": 36,
+                "placa": "SAA0035"
+            },
+            {
+                "id": 37,
+                "placa": "SAA0036"
+            },
+            {
+                "id": 38,
+                "placa": "SAA0037"
+            },
+            {
+                "id": 39,
+                "placa": "SAA0038"
+            },
+            {
+                "id": 40,
+                "placa": "SAA0039"
+            },
+            {
+                "id": 41,
+                "placa": "SAA0040"
+            },
+            {
+                "id": 42,
+                "placa": "SAA0041"
+            },
+            {
+                "id": 43,
+                "placa": "SAA0042"
+            },
+            {
+                "id": 44,
+                "placa": "SAA0043"
+            },
+            {
+                "id": 45,
+                "placa": "SAA0044"
+            },
+            {
+                "id": 46,
+                "placa": "SAA0045"
+            },
+            {
+                "id": 47,
+                "placa": "SAA0046"
+            },
+            {
+                "id": 48,
+                "placa": "SAA0047"
+            },
+            {
+                "id": 49,
+                "placa": "SAA0048"
+            },
+            {
+                "placa": "SAA0049",
+                "id": 50
+            }
+        ]
+    }
+}

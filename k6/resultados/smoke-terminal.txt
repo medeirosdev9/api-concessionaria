@@ -1,0 +1,129 @@
+﻿# Teste: smoke
+# Início: 2026-11-26 11:47:59 -03:00
+# Comando: k6 run --no-usage-report --no-color -q --summary-mode=full --summary-export k6\resultados\smoke-summary.json -e BASE_URL=http://127.0.0.1:8080 k6/smoke-test.js
+# k6: k6.exe v2.4.0 (commit/dd9395906d, go1.26.11, windows/amd64)
+# Java: openjdk version "21.0.13.1" 2026-11-17 LTS
+# ----------------------------------------------------------------------------------------
+time="2026-11-26T11:48:00-03:00" level=info msg="Preparação concluída: 50 veículos iniciais e 40 requisições de aquecimento." source=console
+time="2026-11-26T11:48:31-03:00" level=info msg="Limpeza concluída: 50/50 veículos iniciais removidos, 0 remanescentes da carga removidos, 0 registros restantes." source=console
+
+
+  █ THRESHOLDS 
+
+    checks{fase:carga}
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{fase:carga}
+    ✓ 'p(95)<500' p(95)=6.6ms
+
+    http_req_failed{fase:carga}
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 420     13.116002/s
+    checks_succeeded...: 100.00% 420 out of 420
+    checks_failed......: 0.00%   0 out of 420
+
+    ✓ cadastrar: status 201
+    ✓ cadastrar: ID válido
+    ✓ cadastrar: cabeçalho Location
+    ✓ cadastrar: placa gravada
+    ✓ listar: status 200
+    ✓ listar: lista válida
+    ✓ buscar: status 200
+    ✓ buscar: veículo esperado
+    ✓ buscar_inicial: status 200
+    ✓ buscar_inicial: veículo esperado
+    ✓ atualizar: status 200
+    ✓ atualizar: dados atualizados
+    ✓ excluir: status 204
+    ✓ excluir: sem corpo
+
+    CUSTOM
+    duracao_atualizar..............: avg=6.27ms  min=3.99ms med=4.94ms   max=42.33ms  p(90)=6.48ms   p(95)=6.57ms p(99)=31.96ms  count=30 
+    duracao_buscar.................: avg=2.86ms  min=1.17ms med=2.77ms   max=5.2ms    p(90)=3.84ms   p(95)=4.28ms p(99)=5.03ms   count=30 
+    duracao_buscar_inicial.........: avg=2.62ms  min=1.51ms med=2.51ms   max=4.57ms   p(90)=3.56ms   p(95)=3.91ms p(99)=4.41ms   count=30 
+    duracao_cadastrar..............: avg=5.96ms  min=4.15ms med=5.89ms   max=8.49ms   p(90)=6.91ms   p(95)=7.47ms p(99)=8.32ms   count=30 
+    duracao_excluir................: avg=3.88ms  min=2.22ms med=2.99ms   max=14.39ms  p(90)=4.53ms   p(95)=9.58ms p(99)=14.17ms  count=30 
+    duracao_listar.................: avg=4.45ms  min=3.51ms med=4.19ms   max=5.89ms   p(90)=5.6ms    p(95)=5.78ms p(99)=5.86ms   count=30 
+    fluxos_completos...............: 30     0.936857/s
+
+    HTTP
+    http_req_blocked...............: avg=16.93µs min=0s     med=0s       max=1.09ms   p(90)=0s       p(95)=0s     p(99)=733.98µs count=323
+    http_req_connecting............: avg=8.19µs  min=0s     med=0s       max=1.09ms   p(90)=0s       p(95)=0s     p(99)=0s       count=323
+    http_req_duration..............: avg=5.94ms  min=1.17ms med=4.09ms   max=453.17ms p(90)=6.56ms   p(95)=7.89ms p(99)=13.55ms  count=323
+      { expected_response:true }...: avg=5.94ms  min=1.17ms med=4.09ms   max=453.17ms p(90)=6.56ms   p(95)=7.89ms p(99)=13.55ms  count=323
+      { fase:carga }...............: avg=4.34ms  min=1.17ms med=4.03ms   max=42.33ms  p(90)=6.07ms   p(95)=6.6ms  p(99)=13.78ms  count=180
+    http_req_failed................: 0.00%  0 out of 323
+      { fase:carga }...............: 0.00%  0 out of 180
+    http_req_receiving.............: avg=507.6µs min=0s     med=514.29µs max=10.13ms  p(90)=951.24µs p(95)=1ms    p(99)=1.26ms   count=323
+    http_req_sending...............: avg=19.62µs min=0s     med=0s       max=754.4µs  p(90)=0s       p(95)=0s     p(99)=508.97µs count=323
+    http_req_tls_handshaking.......: avg=0s      min=0s     med=0s       max=0s       p(90)=0s       p(95)=0s     p(99)=0s       count=323
+    http_req_waiting...............: avg=5.42ms  min=1.17ms med=3.58ms   max=453.17ms p(90)=6.05ms   p(95)=7.38ms p(99)=13.02ms  count=323
+    http_reqs......................: 323    10.08683/s
+
+    EXECUTION
+    iteration_duration.............: avg=1.02s   min=1.02s  med=1.02s    max=1.07s    p(90)=1.03s    p(95)=1.03s  p(99)=1.06s    count=30 
+    iterations.....................: 30     0.936857/s
+    vus............................: 0      min=0        max=1
+    vus_max........................: 1      min=1        max=1
+
+    NETWORK
+    data_received..................: 454 kB 14 kB/s
+    data_sent......................: 56 kB  1.7 kB/s
+
+
+  █ SCENARIO: smoke 
+
+    checks_total.......: 420     13.116002/s
+    checks_succeeded...: 100.00% 420 out of 420
+    checks_failed......: 0.00%   0 out of 420
+
+    ✓ cadastrar: status 201
+    ✓ cadastrar: ID válido
+    ✓ cadastrar: cabeçalho Location
+    ✓ cadastrar: placa gravada
+    ✓ listar: status 200
+    ✓ listar: lista válida
+    ✓ buscar: status 200
+    ✓ buscar: veículo esperado
+    ✓ buscar_inicial: status 200
+    ✓ buscar_inicial: veículo esperado
+    ✓ atualizar: status 200
+    ✓ atualizar: dados atualizados
+    ✓ excluir: status 204
+    ✓ excluir: sem corpo
+
+    CUSTOM
+    duracao_atualizar..........: avg=6.27ms   min=3.99ms med=4.94ms   max=42.33ms p(90)=6.48ms   p(95)=6.57ms   p(99)=31.96ms  count=30 
+    duracao_buscar.............: avg=2.86ms   min=1.17ms med=2.77ms   max=5.2ms   p(90)=3.84ms   p(95)=4.28ms   p(99)=5.03ms   count=30 
+    duracao_buscar_inicial.....: avg=2.62ms   min=1.51ms med=2.51ms   max=4.57ms  p(90)=3.56ms   p(95)=3.91ms   p(99)=4.41ms   count=30 
+    duracao_cadastrar..........: avg=5.96ms   min=4.15ms med=5.89ms   max=8.49ms  p(90)=6.91ms   p(95)=7.47ms   p(99)=8.32ms   count=30 
+    duracao_excluir............: avg=3.88ms   min=2.22ms med=2.99ms   max=14.39ms p(90)=4.53ms   p(95)=9.58ms   p(99)=14.17ms  count=30 
+    duracao_listar.............: avg=4.45ms   min=3.51ms med=4.19ms   max=5.89ms  p(90)=5.6ms    p(95)=5.78ms   p(99)=5.86ms   count=30 
+    fluxos_completos...........: 30     0.936857/s
+
+    HTTP
+    http_req_blocked...........: avg=18.95µs  min=0s     med=0s       max=1.09ms  p(90)=0s       p(95)=0s       p(99)=569.42µs count=180
+    http_req_connecting........: avg=8.89µs   min=0s     med=0s       max=1.09ms  p(90)=0s       p(95)=0s       p(99)=106.13µs count=180
+    http_req_duration..........: avg=4.34ms   min=1.17ms med=4.03ms   max=42.33ms p(90)=6.07ms   p(95)=6.6ms    p(99)=13.78ms  count=180
+    http_req_failed............: 0.00%  0 out of 180
+    http_req_receiving.........: avg=527.24µs min=0s     med=498.85µs max=10.13ms p(90)=952.28µs p(95)=997.59µs p(99)=1.23ms   count=180
+    http_req_sending...........: avg=26.76µs  min=0s     med=0s       max=754.4µs p(90)=0s       p(95)=25.17µs  p(99)=510.91µs count=180
+    http_req_tls_handshaking...: avg=0s       min=0s     med=0s       max=0s      p(90)=0s       p(95)=0s       p(99)=0s       count=180
+    http_req_waiting...........: avg=3.79ms   min=1.17ms med=3.51ms   max=41.89ms p(90)=5.49ms   p(95)=6.25ms   p(99)=8.85ms   count=180
+    http_reqs..................: 180    5.621144/s
+
+    EXECUTION
+    iteration_duration.........: avg=1.02s    min=1.02s  med=1.02s    max=1.07s   p(90)=1.03s    p(95)=1.03s    p(99)=1.06s    count=30 
+    iterations.................: 30     0.936857/s
+
+    NETWORK
+    data_received..............: 274 kB 8.5 kB/s
+    data_sent..................: 31 kB  965 B/s
+
+
+
+# Fim: 2026-11-26 11:48:31 -03:00 | código de saída do k6: 0

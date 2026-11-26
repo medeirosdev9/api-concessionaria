@@ -1,96 +1,82 @@
-# api-concessionaria
+# API Concessionária
 
-API REST para gerenciamento de veículos de uma concessionária, com testes unitários e testes de carga utilizando Java, Spring Boot e Grafana k6.
+![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2.0-6DB33F?logo=springboot&logoColor=white)
+![Maven](https://img.shields.io/badge/Maven-3.10.1-C71A36?logo=apachemaven&logoColor=white)
+![JUnit](https://img.shields.io/badge/JUnit-6.1.3-25A162?logo=junit5&logoColor=white)
+![Testes](https://img.shields.io/badge/testes-158%20aprovados-brightgreen)
+![Cobertura](https://img.shields.io/badge/cobertura%20de%20linhas-98%2C90%25-brightgreen)
+![k6](https://img.shields.io/badge/k6-2.4.0-7D64FF?logo=k6&logoColor=white)
 
-Projeto acadêmico desenvolvido para a avaliação N3 da disciplina de Teste de Software do curso de Engenharia de Software.
+API REST para o gerenciamento do estoque de veículos de uma concessionária, desenvolvida com foco em qualidade de software: regras de negócio bem definidas, tratamento padronizado de erros, testes automatizados com alta cobertura e avaliação de desempenho com testes de carga.
 
-## Domínio
+O projeto foi desenvolvido na disciplina de Teste de Software do curso de Engenharia de Software.
 
-A API gerencia o **estoque de veículos** de uma concessionária. Cada veículo é identificado por um ID gerado pelo banco e por uma **placa única**, e possui um **status** comercial que indica se está disponível, reservado ou vendido. A API oferece o CRUD completo: cadastro, listagem, consulta por ID, atualização completa e exclusão.
+## Principais funcionalidades
 
-## Tecnologias
+- CRUD completo de veículos: cadastro, listagem, consulta, atualização e exclusão.
+- Validação dos dados de entrada com Jakarta Bean Validation.
+- Placa única, aceita nos formatos antigo (`ABC1234`) e Mercosul (`ABC1D23`), com normalização automática de letras minúsculas, espaços e hífen (`abc-1d23` → `ABC1D23`).
+- Unicidade da placa garantida também no banco de dados, inclusive em requisições simultâneas.
+- Respostas de erro no padrão Problem Details (RFC 9457), com mensagens em português.
+- Documentação interativa com Swagger UI / OpenAPI.
 
-| Tecnologia | Versão |
+## Tecnologias utilizadas
+
+| Categoria | Tecnologias |
 |---|---|
-| Java (Eclipse Temurin) | 21 LTS |
-| Spring Boot | 4.2.0 |
-| Maven (via Maven Wrapper) | 3.10.1 |
-| Spring Web MVC, Spring Data JPA, Bean Validation | gerenciadas pelo Spring Boot |
-| H2 Database (em memória) | gerenciada pelo Spring Boot |
-| JUnit Jupiter (JUnit 6) e Mockito | 6.1.3 e 5.24.0 (gerenciadas pelo Spring Boot) |
-| springdoc-openapi (Swagger UI) | 3.2.1 |
-| JaCoCo | 0.8.16 |
-| Grafana k6 | 2.4.0 |
+| Linguagem e framework | Java 21, Spring Boot 4.2 (Spring Web MVC, Spring Data JPA, Bean Validation) |
+| Banco de dados | H2 em memória |
+| Documentação da API | springdoc-openapi 3.2 (Swagger UI) |
+| Build | Maven 3.10 com Maven Wrapper |
+| Testes automatizados | JUnit Jupiter 6, Mockito 5, AssertJ, Spring Test / MockMvc |
+| Cobertura de código | JaCoCo 0.8.16 |
+| Testes de carga | Grafana k6 2.4 |
 
 ## Arquitetura
 
-Arquitetura em camadas, com injeção de dependências por construtor e sem Lombok:
+A aplicação segue uma arquitetura em camadas, com injeção de dependências por construtor. A entidade JPA não é exposta nas respostas: a conversão para DTOs é feita de forma explícita.
 
-```
+```text
 src/main/java/br/com/concessionaria/api
-├── ApiConcessionariaApplication.java   # Classe principal do Spring Boot
-├── config/        # Configurações: OpenAPI (Swagger) e relógio do sistema (Clock)
-├── controller/    # VeiculoController – endpoints REST
-├── dto/           # VeiculoRequest, VeiculoResponse, ErroCampo (records)
-├── exception/     # Exceções de negócio e GlobalExceptionHandler (@RestControllerAdvice)
-├── model/         # Entidade JPA Veiculo e enum StatusVeiculo
-├── repository/    # VeiculoRepository (Spring Data JPA)
-└── service/       # VeiculoService – regras de negócio e transações
+├── controller/    VeiculoController: endpoints REST
+├── service/       VeiculoService: regras de negócio e transações
+├── repository/    VeiculoRepository: acesso a dados (Spring Data JPA)
+├── model/         Entidade Veiculo e enum StatusVeiculo
+├── dto/           VeiculoRequest, VeiculoResponse e ErroCampo (records)
+├── exception/     Exceções de domínio e tratamento global de erros
+└── config/        Configuração do OpenAPI e do relógio do sistema
 ```
 
-Fluxo de uma requisição: `Controller → Service → Repository → H2`. O controller recebe e valida os DTOs, o service aplica as regras de negócio e o repository acessa o banco. A entidade JPA nunca é exposta diretamente nas respostas: o mapeamento entre entidade e DTO é feito explicitamente, sem bibliotecas externas.
+Fluxo de uma requisição: `Controller → Service → Repository → H2`.
 
-## Campos do veículo
+### Modelo de dados
 
 | Campo | Tipo | Regras |
 |---|---|---|
-| `id` | Long | Gerado automaticamente pelo banco (somente leitura) |
-| `marca` | String | Obrigatória, não vazia, até 100 caracteres |
-| `modelo` | String | Obrigatório, não vazio, até 100 caracteres |
-| `ano` | Integer | Obrigatório, entre 1886 e o ano atual + 1 |
-| `placa` | String | Obrigatória, única, formato antigo `ABC1234` ou Mercosul `ABC1D23` |
-| `cor` | String | Obrigatória, não vazia, até 50 caracteres |
+| `id` | Long | Gerado pelo banco |
+| `marca` | String | Obrigatória, até 100 caracteres |
+| `modelo` | String | Obrigatório, até 100 caracteres |
+| `ano` | Integer | Obrigatório, de 1886 até o ano atual + 1 |
+| `placa` | String | Obrigatória e única, formato `ABC1234` ou `ABC1D23` |
+| `cor` | String | Obrigatória, até 50 caracteres |
 | `quilometragem` | Integer | Obrigatória, maior ou igual a zero |
-| `preco` | BigDecimal | Obrigatório, maior que zero, até 2 casas decimais (coluna `DECIMAL(15,2)`) |
-| `status` | StatusVeiculo | Obrigatório: `DISPONIVEL`, `RESERVADO` ou `VENDIDO` (persistido como texto) |
+| `preco` | BigDecimal | Obrigatório, maior que zero, até 2 casas decimais |
+| `status` | Enum | `DISPONIVEL`, `RESERVADO` ou `VENDIDO` |
 
-## Endpoints
+## Endpoints da API
 
-| Método | Endpoint | Descrição | Sucesso | Erros possíveis |
+| Método | Endpoint | Descrição | Sucesso | Erros |
 |---|---|---|---|---|
-| POST | `/api/veiculos` | Cadastra um veículo | 201 + cabeçalho `Location` | 400, 409 |
-| GET | `/api/veiculos` | Lista todos os veículos (lista vazia se não houver) | 200 | — |
-| GET | `/api/veiculos/{id}` | Consulta um veículo pelo ID | 200 | 400, 404 |
-| PUT | `/api/veiculos/{id}` | Atualiza todos os dados do veículo | 200 | 400, 404, 409 |
-| DELETE | `/api/veiculos/{id}` | Exclui um veículo (sem corpo na resposta) | 204 | 400, 404 |
+| `POST` | `/api/veiculos` | Cadastra um veículo | `201` + `Location` | `400`, `409` |
+| `GET` | `/api/veiculos` | Lista todos os veículos | `200` | — |
+| `GET` | `/api/veiculos/{id}` | Consulta um veículo | `200` | `400`, `404` |
+| `PUT` | `/api/veiculos/{id}` | Atualiza todos os dados do veículo | `200` | `400`, `404`, `409` |
+| `DELETE` | `/api/veiculos/{id}` | Exclui um veículo | `204` | `400`, `404` |
 
-## Regras de negócio
+Significado dos códigos de erro: `400` indica dados inválidos, JSON malformado ou ID em formato inválido; `404` indica veículo inexistente; `409` indica placa já cadastrada para outro veículo.
 
-- **Normalização da placa:** antes da validação e da gravação, a placa tem os espaços externos removidos, é convertida para maiúsculas e perde o hífen opcional após as três letras. Exemplos: `" abc-1234 "` → `ABC1234`; `abc1d23` → `ABC1D23`.
-- **Placa única:** não é permitido cadastrar um veículo com placa já existente, nem atualizar um veículo para uma placa pertencente a outro veículo (HTTP 409). Manter a placa do próprio veículo na atualização é permitido.
-- **Unicidade garantida no banco:** além da verificação no service, a coluna `placa` possui a restrição única `uk_veiculo_placa`. Se duas requisições simultâneas passarem pela verificação prévia, a violação no banco também resulta em HTTP 409.
-- **Ano:** o limite mínimo (1886) é validado no DTO; o limite máximo (ano atual + 1) depende da data corrente e é validado no service com um `Clock` injetável.
-- **Veículo inexistente:** consulta, atualização ou exclusão de um ID inexistente retorna HTTP 404.
-
-## Tratamento de erros
-
-As respostas de erro seguem o padrão **Problem Details (RFC 9457)**, com mensagens em português e conteúdo `application/problem+json`. Os campos são `title`, `status`, `detail`, `instance` e `timestamp`, mais `erros` nos erros de validação. O campo `type` é omitido, o que pela RFC 9457 equivale a `about:blank` (comportamento padrão do Spring Framework 7).
-
-| Situação | HTTP |
-|---|---|
-| Campos inválidos (Bean Validation) ou ano acima do permitido | 400 |
-| JSON malformado, tipo incompatível ou status inexistente | 400 |
-| ID em formato inválido (ex.: `/api/veiculos/abc`) | 400 |
-| Veículo não encontrado | 404 |
-| Placa duplicada (verificação no service ou restrição no banco) | 409 |
-| Método HTTP não permitido (com cabeçalho `Allow`) | 405 |
-| `Content-Type` diferente de JSON | 415 |
-| Rota inexistente | 404 |
-| Erro interno inesperado (sem expor detalhes técnicos) | 500 |
-
-## Exemplos
-
-### Cadastrar veículo
+### Exemplo
 
 ```http
 POST /api/veiculos
@@ -108,7 +94,7 @@ Content-Type: application/json
 }
 ```
 
-Resposta `201 Created`, com o cabeçalho `Location: http://localhost:8080/api/veiculos/1`:
+Resposta `201 Created` com `Location: http://localhost:8080/api/veiculos/1`:
 
 ```json
 {
@@ -124,60 +110,24 @@ Resposta `201 Created`, com o cabeçalho `Location: http://localhost:8080/api/ve
 }
 ```
 
-### Dados inválidos
-
-Resposta `400 Bad Request`:
+Exemplo de erro (`409 Conflict`):
 
 ```json
 {
-  "detail": "Um ou mais campos da requisição são inválidos.",
-  "instance": "/api/veiculos",
-  "status": 400,
-  "title": "Dados inválidos",
-  "erros": [
-    { "campo": "placa", "mensagem": "A placa deve estar no formato antigo (ABC1234) ou Mercosul (ABC1D23)." },
-    { "campo": "quilometragem", "mensagem": "A quilometragem deve ser maior ou igual a zero." }
-  ],
-  "timestamp": "2026-11-26T11:18:06.799014-03:00"
-}
-```
-
-### Placa duplicada
-
-Resposta `409 Conflict`:
-
-```json
-{
+  "title": "Placa duplicada",
+  "status": 409,
   "detail": "Já existe um veículo cadastrado com a placa ABC1D23.",
   "instance": "/api/veiculos",
-  "status": 409,
-  "title": "Placa duplicada",
   "timestamp": "2026-11-26T11:18:06.6454777-03:00"
-}
-```
-
-### Veículo não encontrado
-
-Resposta `404 Not Found` para `GET /api/veiculos/999`:
-
-```json
-{
-  "detail": "Veículo com ID 999 não encontrado.",
-  "instance": "/api/veiculos/999",
-  "status": 404,
-  "title": "Veículo não encontrado",
-  "timestamp": "2026-11-26T11:18:07.2855464-03:00"
 }
 ```
 
 ## Pré-requisitos
 
-- JDK 21 instalado, com `JAVA_HOME` configurado.
-- Não é necessário instalar o Maven: o projeto utiliza o Maven Wrapper (`mvnw` / `mvnw.cmd`).
-- Grafana k6 (somente para os testes de carga).
+- JDK 21.
+- Grafana k6, somente para os testes de carga.
 
-> **Redes corporativas com inspeção TLS:** caso o Maven falhe com `PKIX path building failed`, configure o Java para usar o repositório de certificados do Windows, sem desabilitar a validação TLS:
-> `[Environment]::SetEnvironmentVariable('MAVEN_OPTS','-Djavax.net.ssl.trustStoreType=Windows-ROOT','User')`
+O Maven não precisa estar instalado: o projeto inclui o Maven Wrapper.
 
 ## Como executar
 
@@ -193,105 +143,105 @@ Linux / macOS:
 ./mvnw spring-boot:run
 ```
 
-A aplicação será iniciada em `http://localhost:8080`.
+A API ficará disponível em `http://localhost:8080`. Para executar a partir do JAR:
 
-## Swagger / OpenAPI
+```bash
+./mvnw clean package            # Windows: .\mvnw.cmd clean package
+java -jar target/api-concessionaria-0.0.1-SNAPSHOT.jar
+```
+
+O banco H2 é em memória: os dados são descartados ao encerrar a aplicação.
+
+## Documentação Swagger
 
 Com a aplicação em execução:
 
 | Recurso | Endereço |
 |---|---|
-| Swagger UI (documentação interativa) | http://localhost:8080/swagger-ui.html |
-| Especificação OpenAPI (JSON) | http://localhost:8080/v3/api-docs |
-| Console do H2 | http://localhost:8080/h2-console |
-
-No Swagger UI é possível consultar a descrição de cada endpoint, os exemplos de requisição, os códigos de resposta e executar as requisições pelo botão **Try it out**.
-
-Dados de acesso ao console do H2: JDBC URL `jdbc:h2:mem:concessionaria`, usuário `sa`, senha em branco. O banco é em memória: os dados são perdidos ao encerrar a aplicação.
+| Swagger UI | http://localhost:8080/swagger-ui.html |
+| Especificação OpenAPI | http://localhost:8080/v3/api-docs |
+| Console do H2 | http://localhost:8080/h2-console (JDBC URL `jdbc:h2:mem:concessionaria`, usuário `sa`, senha em branco) |
 
 ## Testes automatizados
 
-### Ferramentas
+Os testes estão organizados em três suítes:
 
-| Ferramenta | Versão | Uso |
-|---|---|---|
-| JUnit Jupiter (JUnit 6, gerenciado pelo Spring Boot 4.2) | 6.1.3 | Estrutura dos testes, `@Nested`, `@DisplayName`, testes parametrizados |
-| Mockito | 5.24.0 | Isolamento das dependências (`@Mock`, `@MockitoBean`) |
-| AssertJ / Hamcrest | 3.27.7 / 3.0 | Asserções |
-| Spring Test / MockMvc | 7.1.0 | Testes da camada web e do fluxo HTTP completo |
-| Hibernate Validator | gerenciada pelo Spring Boot | Validação real das restrições do DTO |
-| H2 (em memória) | gerenciada pelo Spring Boot | Testes de integração com banco |
-| JaCoCo | 0.8.16 | Cobertura de código e verificação dos 90% |
+| Suíte | Escopo | Testes |
+|---|---|---:|
+| Unitária | Service, controller, validações do DTO, tratamento de erros e configurações, sem contexto Spring e sem banco | 113 |
+| Camada web | Contrato HTTP com `@WebMvcTest` e MockMvc: status, cabeçalhos, JSON e erros | 24 |
+| Integração | Persistência real com H2 e fluxo completo do CRUD | 21 |
+| **Total** | | **158** |
 
-> O Spring Boot 4 adota o **JUnit 6**, que mantém a API Jupiter (`org.junit.jupiter.api`) do JUnit 5. Nenhum downgrade foi feito.
-
-### Estratégia: três suítes separadas
-
-| Suíte | Padrão de nome | Plugin Maven | O que carrega | Classes |
-|---|---|---|---|---|
-| **Unitária** | `*Test.java` | Surefire (`default-test`) | Nenhum contexto Spring e nenhum banco. Dependências substituídas por mocks do Mockito; o relógio é fixado com `Clock.fixed`. | `VeiculoServiceTest`, `VeiculoControllerTest`, `VeiculoRequestValidacaoTest`, `GlobalExceptionHandlerTest`, `ConfiguracaoTest` |
-| **Camada web** | `*WebTest.java` | Surefire (`testes-web`) | Somente o MVC (`@WebMvcTest`): controller, JSON, Bean Validation e tratamento de erros. O serviço é um mock e não há banco. | `VeiculoControllerWebTest` |
-| **Integração** | `*IT.java` e `*ApplicationTests.java` | Failsafe | Banco H2 real (`@DataJpaTest`) ou aplicação completa (`@SpringBootTest` + MockMvc) | `VeiculoRepositoryIT`, `VeiculoServicePersistenciaIT`, `VeiculoCrudIT`, `ApiConcessionariaApplicationTests` |
-
-- **Unitários:** verificam regras de negócio, mapeamentos, validações e tratamento de exceções isoladamente. Cobrem cenários de sucesso, falha e validação de dados.
-- **Camada web:** verificam o contrato HTTP: códigos de status, cabeçalho `Location`, corpo JSON, formato Problem Details e erros do Spring MVC (400, 404, 405, 409, 415 e 500).
-- **Integração:** verificam a persistência real, como geração de ID, enum gravado como texto, precisão do preço e a restrição única da placa. Também cobrem a condição de corrida no cadastro de placas e o fluxo completo do CRUD. O isolamento dos dados vem do rollback por teste (`@DataJpaTest`) ou da limpeza do banco antes de cada teste (`VeiculoCrudIT`).
-
-Os testes seguem o padrão Arrange, Act, Assert, têm nomes em português e não dependem da data atual, da ordem de execução, de `Thread.sleep` nem de serviços externos.
-
-### Como executar
-
-Build completo: testes unitários, web e de integração, relatórios e verificação de cobertura.
+Para executar todos os testes, gerar os relatórios de cobertura e verificar a cobertura mínima:
 
 ```powershell
-.\mvnw.cmd clean verify        # Windows (PowerShell)
+.\mvnw.cmd clean verify         # Windows
 ```
 
 ```bash
-./mvnw clean verify            # Linux / macOS
+./mvnw clean verify             # Linux / macOS
 ```
 
-Somente as suítes unitária e web, sem integração e sem a verificação de cobertura:
+Relatório de cobertura consolidado: `target/site/jacoco/index.html`. Há também relatórios separados por suíte em `target/site/jacoco-unitario/`, `jacoco-web/` e `jacoco-integracao/`.
 
-```powershell
-.\mvnw.cmd clean test
+O build falha se a cobertura de linhas ficar abaixo de **90%**.
+
+## Testes de carga e desempenho
+
+Os testes de carga utilizam o Grafana k6 e exercitam o fluxo completo do CRUD: cadastro, listagem, duas consultas, atualização e exclusão, com 1 s de pausa entre iterações. Cada usuário virtual trabalha com os próprios registros e placas únicas.
+
+| Cenário | Usuários virtuais | Duração | Critérios de aprovação |
+|---|---|---|---|
+| Smoke | 1 | 30 s | p95 < 500 ms, falhas < 1%, checks > 99% |
+| Average Load | 0 → 20 → 0 | 3 min | p95 < 500 ms, falhas < 1%, checks > 99% |
+| Stress | 0 → 20 → 50 → 100 → 0 | 5 min | p95 < 1000 ms, falhas < 5%, checks > 95% |
+
+Os scripts aceitam somente a API local (`localhost` ou `127.0.0.1`). Com a API recém-iniciada:
+
+```bash
+k6 run --no-usage-report -e BASE_URL=http://127.0.0.1:8080 k6/smoke-test.js
+k6 run --no-usage-report -e BASE_URL=http://127.0.0.1:8080 k6/average-load-test.js
+k6 run --no-usage-report -e BASE_URL=http://127.0.0.1:8080 k6/stress-test.js
 ```
 
-### Relatórios de cobertura (JaCoCo)
+Reinicie a API antes de cada cenário, pois o teste exige o banco vazio. No Windows, o script `k6\ferramentas\executar-teste.ps1` automatiza a execução completa (inicia a API, executa o teste, monitora os recursos e salva as evidências). Os detalhes estão em [k6/README.md](k6/README.md).
 
-Gerados em HTML, XML e CSV, com cobertura de linhas e branches por pacote e por classe:
+## Resultados
 
-| Relatório | Local |
+### Testes automatizados
+
+| Indicador | Resultado |
+|---|---:|
+| Testes executados | 158 (113 unitários, 24 web, 21 integração) |
+| Falhas | 0 |
+| Cobertura de linhas, somente testes unitários | 97,24% |
+| Cobertura de linhas consolidada | 98,90% |
+| Cobertura de branches consolidada | 100% |
+| Cobertura mínima exigida | 90% de linhas |
+
+### Testes de carga
+
+| Métrica | Smoke | Average Load | Stress |
+|---|---:|---:|---:|
+| Usuários virtuais (máximo) | 1 | 20 | 100 |
+| Duração | 30 s | 3 min | 5 min |
+| Requisições | 180 | 17.922 | 105.834 |
+| Requisições/s | 6,00 | 99,57 | 352,78 |
+| Latência média | 4,34 ms | 1,18 ms | 0,71 ms |
+| Latência p95 | 6,60 ms | 3,01 ms | 1,82 ms |
+| Falhas HTTP | 0% | 0% | 0% |
+| Checks aprovados | 100% | 100% | 100% |
+| Resultado | Aprovado | Aprovado | Aprovado |
+
+Ao todo, foram realizadas **123.936 requisições** na carga principal dos três cenários, sem falhas HTTP. Nenhum ponto de saturação foi observado até 100 usuários virtuais, o que não significa que esse seja o limite da API.
+
+Os resultados foram obtidos em ambiente local, com H2 em memória, e com a API e o gerador de carga executando na mesma máquina. Eles caracterizam o comportamento da aplicação nesse ambiente e não representam garantias de desempenho em produção.
+
+## Documentação complementar
+
+| Documento | Conteúdo |
 |---|---|
-| **Consolidado (oficial)** | `target/site/jacoco/index.html` (e `jacoco.xml`) |
-| Somente testes unitários | `target/site/jacoco-unitario/index.html` |
-| Somente camada web | `target/site/jacoco-web/index.html` |
-| Somente integração | `target/site/jacoco-integracao/index.html` |
-
-### Exigência mínima de cobertura
-
-A avaliação exige **no mínimo 90% de cobertura de linhas** do código da aplicação. A regra está no `pom.xml` (`jacoco:check`, elemento `BUNDLE`, contador `LINE`, métrica `COVEREDRATIO`, mínimo `0.90`) e roda sobre os dados consolidados na fase `verify`. **Se a cobertura ficar abaixo de 90%, o build falha.** Nenhuma classe da aplicação foi excluída da medição.
-
-### Resultados medidos
-
-Execução de `.\mvnw.cmd -B -ntp clean verify` em 26/11/2026: **BUILD SUCCESS**.
-
-| Suíte | Testes | Aprovados | Falhas | Ignorados |
-|---|---|---|---|---|
-| Unitária | 113 | 113 | 0 | 0 |
-| Camada web | 24 | 24 | 0 | 0 |
-| Integração | 21 | 21 | 0 | 0 |
-| **Total** | **158** | **158** | **0** | **0** |
-
-| Dados de cobertura | Linhas | Branches |
-|---|---|---|
-| Somente unitários | 176/181 (97,24%) | 26/26 (100%) |
-| Somente camada web | 100/181 (55,25%) | 6/26 (23,08%) |
-| Somente integração | 149/181 (82,32%) | 11/26 (42,31%) |
-| **Consolidado** | **179/181 (98,90%)** | **26/26 (100%)** |
-
-As duas linhas não cobertas no consolidado pertencem ao método `main` de `ApiConcessionariaApplication`, que apenas inicia a aplicação.
-
-## Testes de carga (Grafana k6)
-
-Serão adicionados nas próximas fases do projeto (Smoke Test, Average Load Test e Stress Test).
+| [docs/TESTES.md](docs/TESTES.md) | Estratégia, classes, cenários e cobertura dos testes automatizados |
+| [k6/README.md](k6/README.md) | Cenários, metodologia, resultados detalhados e análise dos testes de carga |
+| [k6/resultados/](k6/resultados/) | Evidências das execuções: saída do terminal, resumos JSON, relatórios HTML e consumo de recursos |
